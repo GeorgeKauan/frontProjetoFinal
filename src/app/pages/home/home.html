@@ -1,0 +1,59 @@
+<div class="home-page-container">
+
+    <nav class="top-nav">
+        <div class="guest-actions">
+            <a [routerLink]="['/login']" class="btn-clean">Entrar</a>
+            <a [routerLink]="['/cadastro']" class="btn-clean btn-bordered">Criar Conta</a>
+        </div>
+        <div *ngIf="isLoggedIn" class="user-actions">
+            <span class="user-greeting">Olá, {{ userName }}!</span>
+            <button (click)="onLogout()" class="btn-clean">Sair</button>
+        </div>
+    </nav>
+
+
+    <header class="hero-section hero-layout-split">
+        <div class="hero-content">
+            <h1 class="main-title">
+                Descubra o Poder dos <br> Ativos Nacionais
+            </h1>
+
+            <p class="tagline subtitle-text">
+                O PeleNativa ajuda você a montar a rotina de skincare perfeita com foco em ingredientes do Brasil, elevando seu bem-estar e beleza naturalmente.
+            </p>
+
+            <div class="action-buttons-group">
+                <a [routerLink]="['/ativos']" class="btn btn-primary">Explorar Ativos</a>
+                <a *ngIf="isLoggedIn" [routerLink]="['/minhas-rotinas']" class="btn-clean">Minhas Rotinas</a>
+            </div>
+        </div>
+
+        <div class="hero-image-container">
+            <img src="assets/img/hero-placeholder.jpg" alt="PeleNativa - Ativos Nacionais" class="hero-image">
+        </div>
+    </header>
+
+    <section class="content-block destaques-section">
+        <h2 class="section-title">Ativos Mais Populares</h2>
+        
+        <div *ngIf="isLoading" class="loading-message">
+            Carregando ativos em destaque...
+        </div>
+
+        <div *ngIf="!isLoading && ativosEmDestaque.length > 0" class="ativos-grid">
+            <app-card-ativo 
+                *ngFor="let ativo of ativosEmDestaque" 
+                [ativo]="ativo" 
+            />
+        </div>
+
+        <div *ngIf="!isLoading && ativosEmDestaque.length === 0" class="no-data">
+            Não foi possível carregar os ativos no momento.
+        </div>
+        
+        <div class="full-list-link">
+            <a [routerLink]="['/ativos']" class="read-more">Ver a lista completa de ativos &rarr;</a>
+        </div>
+
+    </section>
+</div>

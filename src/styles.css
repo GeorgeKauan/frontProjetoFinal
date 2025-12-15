@@ -1,0 +1,69 @@
+/* src/styles.css (GLOBAL) - NOVO MODELO: CLEAN E MINIMALISTA */
+
+/* 1. VARIÁVEIS CSS (NOVAS CORES) */
+:root {
+    /* Fundo principal: Branco, como no modelo de Spa */
+    --fundo-principal: #FFFFFF; 
+    /* Cor de fundo secundária (para blocos, cards): Um cinza/azul muito claro */
+    --fundo-secundario: #F5F8FA; 
+    
+    /* Cor do texto principal: Cinza Escuro/Preto */
+    --cor-texto-principal: #333333; 
+    /* Cor de ênfase (tagline, links): Um cinza mais suave */
+    --cor-texto-suave: #666666; 
+    
+    /* Cor de Ação/Destaque (Botões, Links): UM AZUL SUAVE */
+    --cor-acao-principal: #6495ED; /* Azul Cornflower: Elegante e Calmo */
+    --cor-acao-hover: #4169E1; 
+
+    /* Borda e Linha divisória */
+    --cor-borda: #E0E0E0; 
+}
+
+/* 2. RESET E ESTILO GLOBAL */
+body {
+    background-color: var(--fundo-principal); /* Fundo Branco */
+    color: var(--cor-texto-principal); /* Texto Escuro */
+    font-family: Arial, sans-serif; /* Fonte limpa */
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* 3. ESTILOS REUTILIZÁVEIS (Botões e Links) */
+
+/* Botão Primário: Estilo Limpo, Cor de Ação */
+.btn-primary {
+    background-color: var(--cor-acao-principal); 
+    color: var(--fundo-principal); /* Texto Branco */
+    border: none;
+    padding: 12px 25px;
+    font-weight: 600;
+    text-transform: uppercase;
+    border-radius: 4px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background-color 0.3s ease;
+}
+
+.btn-primary:hover {
+    background-color: var(--cor-acao-hover);
+}
+
+/* Links/Botões Secundários */
+.btn-clean {
+    color: var(--cor-texto-principal);
+    text-decoration: none;
+    font-weight: 500;
+    padding: 5px 10px;
+}
+
+/* Opcional: Link para "Leia Mais" */
+.read-more {
+    color: var(--cor-acao-principal);
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    text-decoration: none;
+    border-bottom: 1px solid var(--cor-acao-principal);
+    padding-bottom: 2px;
+}

@@ -1,0 +1,120 @@
+/* src/app/pages/home/home.css - NOVO MODELO: CLEAN E MINIMALISTA */
+
+/* 1. LAYOUT GERAL E NAVEGAÇÃO */
+.home-page-container {
+    width: 100%;
+    max-width: 1300px; 
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.top-nav {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--cor-borda);
+    margin-bottom: 20px;
+}
+
+.guest-actions .btn-bordered {
+    border: 1px solid var(--cor-borda);
+    padding: 8px 15px;
+    border-radius: 4px;
+    margin-left: 10px;
+}
+
+/* 2. SEÇÃO HERO (LAYOUT ASSIMÉTRICO - SPLIT) */
+.hero-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 60px 0;
+    gap: 50px; /* Espaçamento entre o texto e a imagem */
+}
+
+.hero-content {
+    flex: 1; /* Ocupa o espaço necessário */
+    padding-right: 40px;
+}
+
+.main-title {
+    color: var(--cor-texto-principal); 
+    font-size: 3.2rem; 
+    font-weight: 700; 
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.tagline {
+    color: var(--cor-texto-suave);
+    font-size: 1.1rem;
+    margin-bottom: 30px;
+    max-width: 500px;
+}
+
+/* Imagem com Borda (Imitando o template) */
+.hero-image-container {
+    flex: 1;
+    max-width: 500px;
+    padding: 10px;
+    border: 1px solid var(--cor-borda); /* Borda ao redor da imagem */
+    border-radius: 4px;
+}
+
+.hero-image {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* 3. SEÇÃO DE ATIVOS (GRID LIMPO) */
+
+.content-block {
+    padding: 80px 0 40px; /* Mais padding no topo para separação */
+    text-align: center;
+}
+
+.section-title {
+    color: var(--cor-texto-principal); 
+    font-size: 2rem; 
+    font-weight: 700;
+    margin-bottom: 40px;
+}
+
+/* GRID com 3 colunas (como no modelo) */
+.ativos-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); 
+    gap: 30px; 
+    margin-bottom: 50px;
+}
+
+/* 4. RESPONSIVIDADE */
+
+@media (max-width: 992px) {
+    /* Quebra o Hero em duas linhas */
+    .hero-section {
+        flex-direction: column;
+        text-align: center;
+    }
+    .hero-content {
+        padding-right: 0;
+        margin-bottom: 30px;
+    }
+    .ativos-grid {
+        grid-template-columns: repeat(2, 1fr); 
+    }
+}
+
+@media (max-width: 576px) {
+    .main-title {
+        font-size: 2.5rem;
+    }
+    .ativos-grid {
+        grid-template-columns: 1fr; 
+    }
+    .top-nav {
+        justify-content: center;
+    }
+}
